@@ -1,35 +1,13 @@
 Welcome to the docker-minecraftserver wiki!
 
-# User Story
+## Overview
+This Docker image will run a PaperMC server with stock settings and persistent data storage.  This project was used to self-teach Docker - so it may not be properly optimised.
+
+## User Story
 As a sysadmin and keen gamer, I want the ability to quickly deploy a PaperMC Minecraft server with the following requirements:
 * The game data should be saved to disk
 * All game configuration should remain default
 * Server console access should be available
 * Java RAM settings should be changable
-* PaperMC version must be changeable without sacraficing game data.
-
-# Internal notes
-### GCP Docker and Kubernetes app deployment
-https://cloud.google.com/kubernetes-engine/docs/tutorials/hello-app
-
-1. `git clone https://github.com/danwiltshire/docker-minecraftserver.git`
-2. `export PROJECT_ID=eminent-century-263110`
-3. `gcloud config set project $PROJECT_ID`
-4. `docker build -t gcr.io/${PROJECT_ID}/minecraftserver:latest .`
-5. `docker push gcr.io/${PROJECT_ID}/minecraftserver:latest`
-6. `gcloud config set compute/zone europe-west2-b`
-7. `gcloud container clusters create minecraftserver-cluster --num-nodes=2`
-8. `kubectl apply -f ssd-storageclass.yaml`
-9. `kubectl apply -f ssd-claim.yaml`
-10. `kubectl apply -f paper-deployment.yaml`
-11. `kubectl apply -f paper-service.yaml`
-
-#### Verification
-- `kubectl get service`
-- `kubectl get deployment minecraftserver-dpmt`
-- `kubectl get pods`
-
-#### Misc commands
-- Specify what cluster to run kubectl against: `gcloud container clusters get-credentials my-cluster`
-- Running individual kubectl commands against a specific cluster using `--cluster my-cluster`
-- RCON `mcrcon -H x.x.x.x -P 25575 -p xxxxxxxxxxx -t`
+* PaperMC version must be changeable without sacraficing game data
+* The Docker image should be subject to automated end-to-end tests.
