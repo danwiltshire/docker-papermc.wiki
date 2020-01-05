@@ -1,5 +1,13 @@
 Welcome to the docker-minecraftserver wiki!
 
+# User Story
+As a sysadmin and keen gamer, I want the ability to quickly deploy a PaperMC Minecraft server with the following requirements:
+* The game data should be saved to disk
+* All game configuration should remain default
+* Server console access should be available
+* Java RAM settings should be changable
+* PaperMC version must be changeable without sacraficing game data.
+
 # Internal notes
 ### GCP Docker and Kubernetes app deployment
 https://cloud.google.com/kubernetes-engine/docs/tutorials/hello-app
